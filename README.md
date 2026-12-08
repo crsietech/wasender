@@ -1,7 +1,5 @@
 # WASender
 
-**Developed by Crsie** · [crsie.com](https://crsie.com/)
-
 WASender is a Windows desktop app for managing WhatsApp conversations, sending campaigns, building chatbots, and tracking business leads. It stores app data locally. WhatsApp, lead sources, and remote MCP servers require a network connection.
 
 [Installation](#installation) · [First run](#first-run) · [Feature guide](#feature-guide) · [Build the installer](#build-a-64-bit-windows-installer) · [Troubleshooting](#troubleshooting)
@@ -212,4 +210,7 @@ For a reproducible problem, include the WASender version, the screen you used, a
 | Local tables and migrations | [database.ts](electron/services/database.ts) |
 
 The renderer talks to Electron through the typed `window.wasender` bridge. Campaigns call `bulk.reviewCampaign(id)` before `bulk.startCampaign(id, token)`. Chatbot preview and live execution share the same trigger, condition, and template rules. Message history, campaign logs and opt-outs, waiting chatbot replies, contacts, and lead notes are kept in SQLite.
+
+
+**Developed by Crsie** · [crsie.com](https://crsie.com/)
 
