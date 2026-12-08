@@ -10,7 +10,9 @@ WASender is a Windows desktop app for managing WhatsApp conversations, sending c
 
 ### Windows installer
 
-Check [GitHub Releases](https://github.com/crsietech/wasender/releases) for a Windows installer. A prebuilt installer is currently unavailable on GitHub. If you have `WASender Setup 1.0.8.exe` from a local build, close WASender and run the installer on 64-bit Windows. Windows may show a publisher prompt because the installer is unsigned.
+**[Download WASender 1.0.8 for Windows (64-bit)](https://github.com/crsietech/wasender/releases/download/v1.0.8/WASender-Setup-1.0.8-x64.exe)**. Close any open copy of WASender, then run the downloaded installer. Windows may show a publisher prompt because the installer is unsigned.
+
+See [GitHub Releases](https://github.com/crsietech/wasender/releases) for release notes and the installer checksum.
 
 To create your own installer, follow [Run from source](#run-from-source) to install the dependencies, then [build the Windows installer](#build-a-64-bit-windows-installer).
 
