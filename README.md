@@ -2,13 +2,38 @@
 
 **Developed by Crsie** · [crsie.com](https://crsie.com/)
 
-WASender is a Windows desktop app for managing multiple WhatsApp accounts, keeping track of conversations and contacts, sending campaigns, building chatbots, and organizing business leads. It uses Electron, React, TypeScript, and a local SQLite database. WhatsApp, lead sources, and remote MCP servers require a network connection.
+WASender is a Windows desktop app for managing WhatsApp conversations, sending campaigns, building chatbots, and tracking business leads. It stores app data locally. WhatsApp, lead sources, and remote MCP servers require a network connection.
 
-## Get started on Windows
+[Installation](#installation) · [First run](#first-run) · [Feature guide](#feature-guide) · [Build the installer](#build-a-64-bit-windows-installer) · [Troubleshooting](#troubleshooting)
 
-1. Close any running copy of WASender and open the installer in `release`. The current build is `WASender Setup 1.0.8.exe` for 64-bit Windows. The installer is unsigned, so Windows may show a publisher prompt.
-2. Open **Accounts**, add an account, and connect it from your phone.
-3. Open **Chats** to send a one-to-one message, or go to **Campaigns** to prepare a draft. For existing replies and follow-ups, start with **Chats** and **Leads**.
+## Installation
+
+### Windows installer
+
+Check [GitHub Releases](https://github.com/crsietech/wasender/releases) for a Windows installer. A prebuilt installer is currently unavailable on GitHub. If you have `WASender Setup 1.0.8.exe` from a local build, close WASender and run the installer on 64-bit Windows. Windows may show a publisher prompt because the installer is unsigned.
+
+To create your own installer, follow [Run from source](#run-from-source) to install the dependencies, then [build the Windows installer](#build-a-64-bit-windows-installer).
+
+### Run from source
+
+Install Git and Node.js 22.12 or a later Node.js 22 release, with npm. In PowerShell, run the following commands.
+
+```powershell
+git clone https://github.com/crsietech/wasender.git
+cd wasender
+npm ci
+npm run electron:start
+```
+
+`npm run electron:start` opens the desktop app and enables its WhatsApp and SQLite features.
+
+## First run
+
+1. Open **Accounts → Add Account**, give the account a name, and click **Connect**.
+2. On your phone, open WhatsApp and choose **Linked Devices → Link a Device**. Scan the QR code shown in WASender.
+3. Once the account shows **Connected**, open **Chats** to send a text message. To send to a list, open **Campaigns**, create a draft, and review the recipients before starting.
+
+## Feature guide
 
 | Screen | What you can do |
 | --- | --- |
@@ -135,14 +160,7 @@ Open **Settings → App Lock**, enter and confirm a PIN of 4–8 digits, and cli
 
 The PIN protects access to the interface. The database and local profile remain on disk. On Windows, the installed app normally stores them under `%APPDATA%\WASender`, with the database in `wasender.db`. The app stores an encrypted session copy in the database and maintains its linked-device files in `sessions`. Operating-system protection for the encryption key depends on Electron safe storage. Close the app before backing up its profile. A restored profile on a different Windows account or computer may require relinking WhatsApp.
 
-## Run from source
-
-Install Node.js 22.12 or a later Node.js 22 release, with npm. Open PowerShell in this project folder.
-
-```powershell
-npm ci
-npm run electron:start
-```
+## Development commands
 
 | Command | Purpose |
 | --- | --- |
@@ -154,9 +172,9 @@ npm run electron:start
 | `npm run electron:rebuild` | Rebuild the SQLite module if its binary no longer matches Electron |
 | `npm run build:electron` | Compile and package the desktop app |
 
-### Build a 64-bit Windows installer
+## Build a 64-bit Windows installer
 
-Run the build from this folder in PowerShell.
+Run `npm ci` first if you have just cloned the repository. Then run the build from the project folder in PowerShell.
 
 ```powershell
 npm run electron:compile
@@ -166,7 +184,7 @@ npm run build
 
 The output is `release\WASender Setup <version>.exe`. The unpacked app is `release\win-unpacked\WASender.exe`. The version comes from `package.json`.
 
-### Troubleshooting
+## Troubleshooting
 
 | Symptom | What to check |
 | --- | --- |
@@ -176,6 +194,8 @@ The output is `release\WASender Setup <version>.exe`. The unpacked app is `relea
 | A campaign cannot start | Confirm that the selected accounts are connected, the review has eligible recipients, and the campaign has remaining daily capacity |
 | WhatsApp Web asks to link again | Reopen the same account’s Web window or the same browser profile. If its link expired, link again from the primary phone |
 | A directory returns no results | Check **Status**, the spelling of the category and city, and whether the directory publicly provides the requested information |
+
+For a reproducible problem, include the WASender version, the screen you used, and the exact error message. Remove phone numbers and account details from screenshots or logs before posting. [Report an issue on GitHub](https://github.com/crsietech/wasender/issues)
 
 ## Code overview
 
