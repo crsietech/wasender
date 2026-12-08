@@ -1,0 +1,171 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background: #f0f2f5;
+    font-family: "Inter", system-ui, sans-serif;
+    color: #1f2937;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Scrollbar styling – light theme */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(0, 170, 71, 0.18);
+    color: #1f2937;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-white font-medium text-sm transition-all duration-150 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white hover:bg-base-950 text-base-200 font-medium text-sm transition-all duration-150 border border-base-700 hover:border-base-600 shadow-sm;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-50 hover:bg-red-100 text-danger-400 hover:text-danger-500 font-medium text-sm transition-all duration-150 border border-red-200;
+  }
+
+  .card {
+    @apply bg-white border border-base-700 rounded-xl shadow-sm;
+  }
+
+  .input {
+    @apply w-full bg-white border border-base-700 rounded-lg px-3 py-2 text-sm text-base-200 placeholder-base-500 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-green {
+    @apply bg-green-50  text-brand-700  border border-green-200;
+  }
+  .badge-red {
+    @apply bg-red-50    text-red-600    border border-red-200;
+  }
+  .badge-yellow {
+    @apply bg-amber-50  text-amber-700  border border-amber-200;
+  }
+  .badge-blue {
+    @apply bg-blue-50   text-blue-600   border border-blue-200;
+  }
+  .badge-gray {
+    @apply bg-base-950  text-base-400   border border-base-700;
+  }
+  .badge-purple {
+    @apply bg-purple-50 text-purple-600 border border-purple-200;
+  }
+
+  /* Status dot */
+  .status-dot {
+    @apply w-2 h-2 rounded-full flex-shrink-0;
+  }
+  .status-dot-connected {
+    @apply bg-brand-500;
+    box-shadow: 0 0 6px #00d15880;
+  }
+  .status-dot-connecting {
+    @apply bg-blue-500 animate-pulse;
+  }
+  .status-dot-qr {
+    @apply bg-blue-500 animate-pulse;
+  }
+  .status-dot-reconnecting {
+    @apply bg-amber-500 animate-pulse;
+  }
+  .status-dot-disconnected {
+    @apply bg-base-500;
+  }
+  .status-dot-error {
+    @apply bg-red-500;
+  }
+
+  /* Glass card */
+  .glass {
+    @apply bg-white/60 backdrop-blur-sm border border-base-700 rounded-xl shadow-sm;
+  }
+
+  /* Drag region for custom title bar */
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  /* Flow node styles */
+  .flow-node {
+    @apply card p-3 min-w-[160px] cursor-pointer select-none transition-all;
+  }
+  .flow-node:hover {
+    @apply border-brand-500;
+  }
+  .flow-node-trigger {
+    @apply border-brand-400 bg-green-50;
+  }
+  .flow-node-response {
+    @apply border-blue-400 bg-blue-50;
+  }
+  .flow-node-condition {
+    @apply border-amber-400 bg-amber-50;
+  }
+  .flow-node-delay {
+    @apply border-purple-400 bg-purple-50;
+  }
+  .flow-node-end {
+    @apply border-red-400 bg-red-50;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-600 to-brand-400 bg-clip-text text-transparent;
+  }
+
+  .glow-brand {
+    box-shadow: 0 0 20px rgba(0, 170, 71, 0.2);
+  }
+
+  .animate-spin-slow {
+    animation: spin 3s linear infinite;
+  }
+}

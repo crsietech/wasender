@@ -1,0 +1,84 @@
+{
+  "name": "wasender",
+  "productName": "WASender",
+  "private": true,
+  "version": "1.0.8",
+  "description": "Multi-account WhatsApp management desktop app",
+  "author": "Crsie",
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "build": "npm run check && vite build",
+    "build:electron": "npm run electron:compile && npm run build && electron-builder",
+    "electron:compile": "tsc -p tsconfig.electron.json && tsc -p tsconfig.preload.json",
+    "electron:rebuild": "electron-rebuild -f -w better-sqlite3",
+    "electron:run": "npx cross-env VITE_DEV_SERVER_URL=http://localhost:5173 npx electron .",
+    "electron:dev": "npm run electron:start",
+    "electron:start": "npm run electron:compile && concurrently -k \"npm run dev\" \"wait-on http://localhost:5173 && npm run electron:run\"",
+    "check": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.electron.json && tsc --noEmit -p tsconfig.preload.json"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.23",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.4.27",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^40.6.1",
+    "electron-builder": "^26.8.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.19",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1",
+    "wait-on": "^9.0.4"
+  },
+  "dependencies": {
+    "@hapi/boom": "^10.0.1",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/qrcode": "^1.5.6",
+    "@types/uuid": "^10.0.0",
+    "@whiskeysockets/baileys": "^7.0.0-rc.9",
+    "@xyflow/react": "^12.10.1",
+    "better-sqlite3": "^12.6.2",
+    "https-proxy-agent": "^7.0.6",
+    "jsdom": "^28.1.0",
+    "lucide-react": "^0.511.0",
+    "puppeteer": "^24.39.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-icons": "^5.5.0",
+    "react-router-dom": "^7.13.1",
+    "socks-proxy-agent": "^8.0.5",
+    "uuid": "^11.1.0",
+    "vite-plugin-electron": "^0.29.0",
+    "vite-plugin-electron-renderer": "^0.14.6",
+    "xlsx": "^0.18.5",
+    "zustand": "^5.0.11"
+  },
+  "build": {
+    "appId": "com.wasender.app",
+    "productName": "WASender",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "win": {
+      "icon": "build/wasender.ico",
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
