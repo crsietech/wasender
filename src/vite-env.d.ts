@@ -4,6 +4,7 @@
 declare interface Window {
   wasender: {
     openDeveloperWebsite?: () => Promise<void>
+    openContactEmail?: () => Promise<void>
     win: {
       minimize: () => void
       maximize: () => void

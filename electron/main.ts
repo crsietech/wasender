@@ -66,6 +66,7 @@ function createWindow() {
 app.whenReady().then(async () => {
   if (process.platform === 'win32') app.setAppUserModelId('com.wasender.app')
   ipcMain.handle('app:openDeveloperWebsite', () => shell.openExternal('https://crsie.com/'))
+  ipcMain.handle('app:openContactEmail', () => shell.openExternal('mailto:crsietech@gmail.com'))
   // Window control IPC handlers
   ipcMain.on('win:minimize', () => win?.minimize())
   ipcMain.on('win:maximize', () => {

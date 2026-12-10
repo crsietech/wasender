@@ -178,6 +178,19 @@ export default function Settings() {
               }}>
               crsie.com
             </a>
+            <p className="mt-2 text-sm text-base-400">
+              Contact us{' '}
+              <a href="mailto:crsietech@gmail.com"
+                className="font-medium text-brand-700 underline underline-offset-2"
+                onClick={event => {
+                  const openEmail = window.wasender?.openContactEmail
+                  if (!openEmail) return
+                  event.preventDefault()
+                  void openEmail().catch(() => flash('error', 'Could not open your email app.'))
+                }}>
+                crsietech@gmail.com
+              </a>
+            </p>
           </div>
         </div>
       </section>

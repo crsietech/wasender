@@ -6,6 +6,7 @@ import { contextBridge, ipcRenderer } from 'electron'
  */
 const api = {
   openDeveloperWebsite: () => ipcRenderer.invoke('app:openDeveloperWebsite'),
+  openContactEmail: () => ipcRenderer.invoke('app:openContactEmail'),
   // Window controls
   win: {
     minimize: () => ipcRenderer.send('win:minimize'),

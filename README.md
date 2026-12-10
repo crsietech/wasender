@@ -8,7 +8,7 @@ WASender is a Windows desktop app for managing WhatsApp conversations, sending c
 
 ### Windows installer
 
-**[Download WASender 1.0.8 for Windows (64-bit)](https://github.com/crsietech/wasender/releases/download/v1.0.8/WASender-Setup-1.0.8-x64.exe)**. Close any open copy of WASender, then run the downloaded installer. Windows may show a publisher prompt because the installer is unsigned.
+**[Download WASender 1.0.9 for Windows (64-bit)](https://github.com/crsietech/wasender/releases/download/v1.0.9/WASender-Setup-1.0.9-x64.exe)**. Close any open copy of WASender, then run the downloaded installer. Windows may show a publisher prompt because the installer is unsigned.
 
 See [GitHub Releases](https://github.com/crsietech/wasender/releases) for release notes and the installer checksum.
 
@@ -214,3 +214,4 @@ The renderer talks to Electron through the typed `window.wasender` bridge. Campa
 
 **Developed by Crsie** · [crsie.com](https://crsie.com/)
 
+**Contact us** · [crsietech@gmail.com](mailto:crsietech@gmail.com)
