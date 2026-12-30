@@ -10,6 +10,12 @@ WASender is a desktop app for managing WhatsApp conversations, sending campaigns
 
 **[Download WASender 1.0.10 for Windows (64-bit)](https://github.com/crsietech/wasender/releases/download/v1.0.10/WASender-Setup-1.0.10-x64.exe)**. Close any open copy of WASender, then run the downloaded installer. Windows may show a publisher prompt because the installer is unsigned.
 
+### macOS
+
+Download [Apple Silicon](https://github.com/crsietech/wasender/releases/download/v1.0.10/WASender-1.0.10-mac-arm64.zip) or [Intel](https://github.com/crsietech/wasender/releases/download/v1.0.10/WASender-1.0.10-mac-x64.zip). Extract the ZIP and move WASender.app to Applications.
+
+These experimental builds were packaged on Linux and have not been launch-tested on macOS. They are ad-hoc signed without Apple Developer ID or notarization, so macOS may block them.
+
 ### Linux (x86-64)
 
 [Download the WASender 1.0.10 AppImage](https://github.com/crsietech/wasender/releases/download/v1.0.10/WASender-1.0.10-linux-x86_64.AppImage). In the download folder, run the following commands.
