@@ -1,6 +1,6 @@
 # WASender
 
-WASender is a Windows desktop app for managing WhatsApp conversations, sending campaigns, building chatbots, and tracking business leads. It stores app data locally. WhatsApp, lead sources, and remote MCP servers require a network connection.
+WASender is a desktop app for managing WhatsApp conversations, sending campaigns, building chatbots, and tracking business leads. It stores app data locally. WhatsApp, lead sources, and remote MCP servers require a network connection.
 
 [Installation](#installation) · [First run](#first-run) · [Feature guide](#feature-guide) · [Build the installer](#build-a-64-bit-windows-installer) · [Troubleshooting](#troubleshooting)
 
@@ -9,6 +9,17 @@ WASender is a Windows desktop app for managing WhatsApp conversations, sending c
 ### Windows installer
 
 **[Download WASender 1.0.10 for Windows (64-bit)](https://github.com/crsietech/wasender/releases/download/v1.0.10/WASender-Setup-1.0.10-x64.exe)**. Close any open copy of WASender, then run the downloaded installer. Windows may show a publisher prompt because the installer is unsigned.
+
+### Linux (x86-64)
+
+[Download the WASender 1.0.10 AppImage](https://github.com/crsietech/wasender/releases/download/v1.0.10/WASender-1.0.10-linux-x86_64.AppImage). In the download folder, run the following commands.
+
+```sh
+chmod +x WASender-1.0.10-linux-x86_64.AppImage
+./WASender-1.0.10-linux-x86_64.AppImage
+```
+
+For browser-based scraping, set `PUPPETEER_EXECUTABLE_PATH` to the full path of your installed Chrome executable before launching the app.
 
 See [GitHub Releases](https://github.com/crsietech/wasender/releases) for release notes and the installer checksum.
 
