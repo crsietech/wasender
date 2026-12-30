@@ -8,7 +8,7 @@ jobs:
       fail-fast: false
       matrix:
         arch: [arm64, x64]
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 35
     env:
       PUPPETEER_SKIP_DOWNLOAD: 'true'
@@ -27,7 +27,12 @@ jobs:
       - run: |
           npm run build:electron -- --mac dmg --${{ matrix.arch }} --publish never '-c.artifactName=WASender-${version}-${os}-${arch}.${ext}'
           hdiutil verify release/*.dmg
-          file release/mac*/WASender.app/Contents/MacOS/WASender
+          arch="${{ matrix.arch }}"
+          if [[ "$arch" == x64 ]]; then arch=x86_64; fi
+          lipo -verify_arch "$arch" release/mac*/WASender.app/Contents/MacOS/WASender
+          sqlite=$(find release -name better_sqlite3.node -print -quit)
+          test -n "$sqlite"
+          lipo -verify_arch "$arch" "$sqlite"
       - uses: actions/upload-artifact@v4
         with:
           name: mac-${{ matrix.arch }}
@@ -39,7 +44,7 @@ jobs:
           retention-days: 3
   publish:
     needs: package
-    if: github.ref == 'refs/heads/main'
+    if: always() && !cancelled() && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -48,8 +53,11 @@ jobs:
         with:
           merge-multiple: true
       - run: |
-          shopt -s nullglob
           sha256sum *.dmg
-          gh release upload v1.0.10 *.dmg --repo "$GITHUB_REPOSITORY"
+          for dmg in *.dmg; do
+            if ! gh release view v1.0.10 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fxq "$dmg"; then
+              gh release upload v1.0.10 "$dmg" --repo "$GITHUB_REPOSITORY"
+            fi
+          done
         env:
           GH_TOKEN: ${{ github.token }}
