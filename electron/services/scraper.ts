@@ -1,3 +1,4 @@
+import { formatMapsPhone } from './mapsPhone.js'
 import { searchOpenStreetMap } from './openstreetmap.js'
 import puppeteer from 'puppeteer-extra'
 import StealthPlugin from 'puppeteer-extra-plugin-stealth'
@@ -27,6 +28,7 @@ export interface ScraperConfig {
   maxResults: number
   proxy?: string
   emailOnly?: boolean
+  phoneCountry?: string
 }
 
 export async function runScraper(config: ScraperConfig, signal: AbortSignal, onProgress: (lead: any) => void) {
@@ -289,7 +291,7 @@ export async function runScraper(config: ScraperConfig, signal: AbortSignal, onP
                const lead = {
                  listingId: listingId ? `google-maps:${listingId}` : undefined,
                  business: businessName,
-                 phone: phone || 'N/A',
+                 phone: formatMapsPhone(phone || '', config.phoneCountry),
                  email: email || '',
                  city: config.location,
                  address: address || '',

@@ -79,7 +79,7 @@ declare interface Window {
     showOpenDialog: (options: any) => Promise<any>
     showSaveDialog: (options: any) => Promise<any>
     scraper: {
-      start: (config: { keyword: string; location: string; source: string; maxResults: number; proxy?: string; autoSave: boolean; emailOnly?: boolean }) => Promise<ScrapeRun>
+      start: (config: { keyword: string; location: string; source: string; maxResults: number; proxy?: string; autoSave: boolean; emailOnly?: boolean; phoneCountry?: string }) => Promise<ScrapeRun>
       stop: () => Promise<ScrapeRun | null>
       getRun: () => Promise<ScrapeRun | null>
       onProgress: (cb: (payload: { id: string; lead: Lead }) => void) => () => void

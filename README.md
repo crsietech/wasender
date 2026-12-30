@@ -8,7 +8,7 @@ WASender is a Windows desktop app for managing WhatsApp conversations, sending c
 
 ### Windows installer
 
-**[Download WASender 1.0.9 for Windows (64-bit)](https://github.com/crsietech/wasender/releases/download/v1.0.9/WASender-Setup-1.0.9-x64.exe)**. Close any open copy of WASender, then run the downloaded installer. Windows may show a publisher prompt because the installer is unsigned.
+**[Download WASender 1.0.10 for Windows (64-bit)](https://github.com/crsietech/wasender/releases/download/v1.0.10/WASender-Setup-1.0.10-x64.exe)**. Close any open copy of WASender, then run the downloaded installer. Windows may show a publisher prompt because the installer is unsigned.
 
 See [GitHub Releases](https://github.com/crsietech/wasender/releases) for release notes and the installer checksum.
 
@@ -128,7 +128,7 @@ For an order inquiry, connect **Trigger → Response → Wait for reply → Cond
 
 ## Lead scraper
 
-1. Open **Scraper**, enter a business keyword and a city or location, and select a source.
+1. Open **Scraper**, enter a business keyword and a city or location, and select a source. For Google Maps, choose **Phone country** to convert valid local numbers to international format. For example, **India (+91)** changes `09876543210` to `+919876543210`. The default **Keep Maps format** leaves numbers unchanged.
 2. Choose **Max Results** from 1 to 1,000. For OpenStreetMap, you can narrow the results with **Only listings with a published email**. Try a supported category such as `dentist` and a specific city or coordinates.
 3. Select **Start Scraper**. You can use **Stop Scraping** and keep results collected so far.
 4. Use **Save to Lead Manager**, enable **Auto-save leads to Manager** for the run, or choose **Export CSV** to download the result list.

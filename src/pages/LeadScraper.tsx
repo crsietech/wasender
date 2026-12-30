@@ -1,8 +1,15 @@
+import { getCountries, getCountryCallingCode } from 'libphonenumber-js'
 import { useState, useEffect } from 'react'
 import { downloadLeadCsv } from '../leadCsv'
 import { ScanSearch, Search, MapPin, Database, Play, Square, Download, Activity, Globe } from 'lucide-react'
 
+const regions = new Intl.DisplayNames(['en'], { type: 'region' })
+const countries = getCountries().map(code => ({
+  code, label: `${regions.of(code)} (+${getCountryCallingCode(code)})`,
+})).sort((a, b) => a.label.localeCompare(b.label))
+
 export default function LeadScraper() {
+  const [phoneCountry, setPhoneCountry] = useState('')
   const [keyword, setKeyword] = useState('')
   const [location, setLocation] = useState('')
   const [source, setSource] = useState('google-maps')
@@ -51,7 +58,9 @@ export default function LeadScraper() {
     }
     setStarting(true)
     try {
-      const started = await api.start({ keyword, location, source, maxResults, proxy, autoSave, emailOnly: source === 'openstreetmap' && emailOnly })
+      const started = await api.start({ keyword, location, source, maxResults, proxy, autoSave,
+        phoneCountry: source === 'google-maps' ? phoneCountry : undefined,
+        emailOnly: source === 'openstreetmap' && emailOnly })
       setRun(current => current?.id === started.id ? current : started)
     } catch (error) {
       setErrorMsg(error instanceof Error ? error.message : String(error))
@@ -160,6 +169,19 @@ export default function LeadScraper() {
               <option value="openstreetmap">OpenStreetMap (no login)</option>
             </select>
           </div>
+
+          {source === 'google-maps' && (
+            <div>
+              <label htmlFor="phone-country" className="text-xs font-semibold text-base-400 mb-1.5 block">Phone country</label>
+              <select id="phone-country" value={phoneCountry} disabled={isScraping}
+                onChange={event => setPhoneCountry(event.target.value)}
+                className="w-full bg-base-950 border border-base-700 rounded-lg px-3 py-2 text-sm text-base-100 focus:border-brand-500 focus:outline-none">
+                <option value="">Keep Maps format</option>
+                {countries.map(({ code, label }) => <option key={code} value={code}>{label}</option>)}
+              </select>
+              <p className="mt-1 text-xs text-base-400">Choose the listing’s country to convert local numbers to international format.</p>
+            </div>
+          )}
 
           <div>
             <label className="text-xs font-semibold text-base-400 mb-1.5 block">Max Results</label>
