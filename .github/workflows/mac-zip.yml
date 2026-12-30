@@ -1,0 +1,84 @@
+name: Cross-package macOS ZIPs
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            cpu: arm64
+            sqlite: 5ad770a167f3096c1b6d895ae497e54cfaa8f069858b544abfbc0a5b42ad8818
+          - arch: x64
+            cpu: x86_64
+            sqlite: 565276f971e7f8e6835d503d1280f3461ecf632b47490d7956f44314c48bb9e7
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v1.0.10
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build renderer and main process
+        run: |
+          git config --global url."https://github.com/".insteadOf ssh://git@github.com/
+          npm ci --no-audit --no-fund
+          npm run electron:compile
+          npm run build
+          mkdir stage
+          cp -r dist dist-electron package*.json stage/
+          npm ci --prefix stage --omit=dev --os=darwin --cpu="$ARCH" --ignore-scripts --no-audit --no-fund
+      - name: Install Electron 40 SQLite binary for macOS
+        run: |
+          curl -fLsS --retry 3 "https://github.com/WiseLibs/better-sqlite3/releases/download/v12.6.2/better-sqlite3-v12.6.2-electron-v143-darwin-$ARCH.tar.gz" -o sqlite.tgz
+          echo "${{ matrix.sqlite }}  sqlite.tgz" | sha256sum -c -
+          tar -xzf sqlite.tgz -C stage/node_modules/better-sqlite3
+      - name: Package app
+        run: |
+          npm install --prefix tools @electron/packager@20.3.1 --no-audit --no-fund
+          tools/node_modules/.bin/electron-packager stage WASender --platform=darwin --arch="$ARCH" --electron-version=40.6.1 --app-bundle-id=com.wasender.app --no-prune --asar.unpack='**/*.node' --out=out --no-osx-sign
+      - name: Ad-hoc sign and inspect the bundle
+        run: |
+          curl -fLsS --retry 3 https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign/0.29.0/apple-codesign-0.29.0-x86_64-unknown-linux-musl.tar.gz -o sign.tgz
+          echo 'dbe85cedd8ee4217b64e9a0e4c2aef92ab8bcaaa41f20bde99781ff02e600002  sign.tgz' | sha256sum -c -
+          tar -xzf sign.tgz
+          signer=$(find "$PWD" -type f -name rcodesign -print -quit)
+          cd "out/WASender-darwin-$ARCH"
+          "$signer" sign WASender.app >sign.log 2>&1 || { tail -40 sign.log; exit 1; }
+          for binary in WASender.app/Contents/MacOS/WASender WASender.app/Contents/Resources/app.asar.unpacked/node_modules/better-sqlite3/build/Release/better_sqlite3.node; do
+            file "$binary" | grep 'Mach-O.*${{ matrix.cpu }}'
+            "$signer" print-signature-info "$binary" >signature.txt
+            test -s signature.txt
+          done
+          test -s WASender.app/Contents/Resources/app.asar
+          test -L 'WASender.app/Contents/Frameworks/Electron Framework.framework/Versions/Current'
+          zip -qry "../../WASender-1.0.10-mac-$ARCH.zip" WASender.app
+          unzip -tq "../../WASender-1.0.10-mac-$ARCH.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-${{ matrix.arch }}
+          path: WASender-*.zip
+          compression-level: 0
+          retention-days: 3
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - run: |
+          sha256sum *.zip
+          gh release upload v1.0.10 *.zip --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
