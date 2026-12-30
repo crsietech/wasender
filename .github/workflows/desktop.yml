@@ -1,11 +1,5 @@
-name: Build macOS and Linux
-on:
-  workflow_dispatch:
-    inputs:
-      linux:
-        description: Include Linux
-        type: boolean
-        default: true
+name: Build macOS packages
+on: workflow_dispatch
 permissions:
   contents: read
 jobs:
@@ -13,23 +7,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [apple, intel, linux]
-        include:
-          - runner: macos-latest
-            platform: apple
-            arch: arm64
-            target: --mac dmg --arm64
-          - runner: macos-latest
-            platform: intel
-            arch: x64
-            target: --mac dmg --x64
-          - runner: ubuntu-24.04
-            platform: linux
-            arch: x64
-            target: --linux AppImage --x64
-        exclude:
-          - platform: ${{ inputs.linux && 'none' || 'linux' }}
-    runs-on: ${{ matrix.runner }}
+        arch: [arm64, x64]
+    runs-on: macos-latest
     timeout-minutes: 35
     env:
       PUPPETEER_SKIP_DOWNLOAD: 'true'
@@ -46,20 +25,15 @@ jobs:
           git config --global url."https://github.com/".insteadOf ssh://git@github.com/
           npm ci --no-audit --no-fund
       - run: |
-          npm run build:electron -- ${{ matrix.target }} --publish never '-c.artifactName=WASender-${version}-${os}-${arch}.${ext}' -c.linux.category=Office
-          if [[ "$RUNNER_OS" == macOS ]]; then
-            hdiutil verify release/*.dmg
-          else
-            chmod +x release/*.AppImage
-            release/*.AppImage --appimage-extract >/dev/null
-            test -x squashfs-root/AppRun
-          fi
+          npm run build:electron -- --mac dmg --${{ matrix.arch }} --publish never '-c.artifactName=WASender-${version}-${os}-${arch}.${ext}'
+          hdiutil verify release/*.dmg
+          file release/mac*/WASender.app/Contents/MacOS/WASender
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.runner }}-${{ matrix.arch }}
+          name: mac-${{ matrix.arch }}
           path: |
             release/*.dmg
-            release/*.AppImage
+
           if-no-files-found: error
           compression-level: 0
           retention-days: 3
@@ -75,7 +49,7 @@ jobs:
           merge-multiple: true
       - run: |
           shopt -s nullglob
-          sha256sum *.dmg *.AppImage
-          gh release upload v1.0.10 *.dmg *.AppImage --repo "$GITHUB_REPOSITORY"
+          sha256sum *.dmg
+          gh release upload v1.0.10 *.dmg --repo "$GITHUB_REPOSITORY"
         env:
           GH_TOKEN: ${{ github.token }}
